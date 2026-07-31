@@ -35,7 +35,7 @@ async function cekML() {
   btn.textContent = 'Mengecek...';
 
   try {
-    const res = await fetch(`https://api.isan.eu.org/nickname/ml?id=\( {id}&server= \){server}`);
+    const res = await fetch(`/api/cek?game=ml&id=\( {id}&server= \){server}`);
     const data = await res.json();
 
     if (data.success) {
@@ -65,7 +65,7 @@ async function cekFF() {
   btn.textContent = 'Mengecek...';
 
   try {
-    const res = await fetch(`https://api.isan.eu.org/nickname/ff?id=${id}`);
+    const res = await fetch(`/api/cek?game=ff&id=${id}`);
     const data = await res.json();
 
     if (data.success) {
