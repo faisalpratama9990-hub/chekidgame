@@ -1,25 +1,3 @@
-// Tab switching
-const tabs = document.querySelectorAll('.tab');
-const mlForm = document.getElementById('ml-form');
-const ffForm = document.getElementById('ff-form');
-const resultBox = document.getElementById('result');
-
-tabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    tabs.forEach(t => t.classList.remove('active'));
-    tab.classList.add('active');
-
-    if (tab.dataset.game === 'ml') {
-      mlForm.classList.remove('hidden');
-      ffForm.classList.add('hidden');
-    } else {
-      ffForm.classList.remove('hidden');
-      mlForm.classList.add('hidden');
-    }
-    resultBox.classList.add('hidden');
-  });
-});
-
 // Cek Mobile Legends
 async function cekML() {
   const id = document.getElementById('ml-id').value.trim();
@@ -35,7 +13,8 @@ async function cekML() {
   btn.textContent = 'Mengecek...';
 
   try {
-    const res = await fetch(`/api/cek?game=ml&id=\( {id}&server= \){server}`);
+    const target = `https://api.isan.eu.org/nickname/ml?id=\( {id}&server= \){server}`;
+    const res = await fetch(`https://corsproxy.io/?${encodeURIComponent(target)}`);
     const data = await res.json();
 
     if (data.success) {
@@ -65,7 +44,8 @@ async function cekFF() {
   btn.textContent = 'Mengecek...';
 
   try {
-    const res = await fetch(`/api/cek?game=ff&id=${id}`);
+    const target = `https://api.isan.eu.org/nickname/ff?id=${id}`;
+    const res = await fetch(`https://corsproxy.io/?${encodeURIComponent(target)}`);
     const data = await res.json();
 
     if (data.success) {
@@ -79,22 +59,4 @@ async function cekFF() {
 
   btn.disabled = false;
   btn.textContent = 'Cek Nickname';
-}
-
-// Tampilkan hasil
-function showResult(success, mainText, info = '') {
-  resultBox.classList.remove('hidden', 'success', 'error');
-  resultBox.classList.add(success ? 'success' : 'error');
-
-  if (success) {
-    resultBox.innerHTML = `
-      <div class="info">Nickname ditemukan</div>
-      <div class="nickname">${mainText}</div>
-      <div class="info">${info}</div>
-    `;
-  } else {
-    resultBox.innerHTML = `
-      <div class="nickname" style="color:#f87171; font-size:1.1rem;">${mainText}</div>
-    `;
-  }
 }
