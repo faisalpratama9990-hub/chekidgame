@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek ID ML & FF | Raastecu</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Cek ID Game</h1>
+      <p>Mobile Legends & Free Fire</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab active" data-game="ml">Mobile Legends</button>
+      <button class="tab" data-game="ff">Free Fire</button>
+    </div>
+
+    <!-- Form Mobile Legends -->
+    <div class="form-box" id="ml-form">
+      <div class="input-group">
+        <label>ID Player</label>
+        <input type="number" id="ml-id" placeholder="Contoh: 123456789" required>
+      </div>
+      <div class="input-group">
+        <label>Server / Zone ID</label>
+        <input type="number" id="ml-server" placeholder="Contoh: 1234" required>
+      </div>
+      <button class="btn-check" onclick="cekML()">Cek Nickname</button>
+    </div>
+
+    <!-- Form Free Fire -->
+    <div class="form-box hidden" id="ff-form">
+      <div class="input-group">
+        <label>UID Free Fire</label>
+        <input type="number" id="ff-id" placeholder="Contoh: 1234567890" required>
+      </div>
+      <button class="btn-check" onclick="cekFF()">Cek Nickname</button>
+    </div>
+
+    <!-- Hasil -->
+    <div id="result" class="result hidden"></div>
+
+    <footer>
+      <p>Powered by Raastecu • API dari isan.eu.org</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
