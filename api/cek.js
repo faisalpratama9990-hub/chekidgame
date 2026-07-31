@@ -26,10 +26,18 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const response = await fetch(url);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000); // 10 detik
+
+    const response = await fetch(url, { signal: controller.signal });
+    clearTimeout(timeout);
+
     const data = await response.json();
     return res.status(200).json(data);
   } catch (error) {
-    return res.status(500).json({ success: false, message: 'Gagal mengambil data' });
+    return res.status(500).json({ 
+      success: false, 
+      message: error.name === 'AbortError' ? 'Timeout, coba lagi' : 'Gagal mengambil data' 
+    });
   }
 };
